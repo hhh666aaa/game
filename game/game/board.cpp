@@ -1,12 +1,13 @@
 #include"board.h"
 
-Board::Board(int r, int c) {
+Board::Board(int r, int c,int maxtype) {
 	this->rows = r;
 	this->cols = c;
+    this->maxType = maxtype;
 	for(int i = 0; i < rows; ++i) {
 		vector<int> row;
 		for(int j = 0; j < cols; ++j) {
-			row.push_back(rand() % 6); // 0-5
+			row.push_back(rand() %maxType+1); 
 		}
 		board.push_back(row);
 	}
@@ -113,3 +114,43 @@ vector<Eliminate> Board::FindEliminates() {
 
 }
 
+void Board::RemoveEliminate(const vector<Eliminate>& eliminates)//const,,,,,
+{
+    for (const auto& e : eliminates)
+    {
+        board[e.r][e.c] = 0;
+    }
+
+}
+
+
+
+
+void Board::Drop() {
+    for (int j = 0; j < cols; j++) {
+        int writeRow = rows - 1; 
+        for (int i = rows - 1; i >= 0; i--) 
+        {
+            if (board[i][j] != 0)
+            { 
+                board[writeRow][j] = board[i][j]; 
+                if (writeRow != i)
+                {
+                    board[i][j] = 0; 
+                }
+                writeRow--; 
+            }
+        }
+    }
+}
+
+
+void Board::FillEmpty() {
+    for (int j = 0; j < cols; j++) {
+        for (int i = 0; i < rows; i++) {
+            if (board[i][j] == 0) {
+                board[i][j] = rand() % maxType + 1; 
+            }
+        }
+    }
+}
