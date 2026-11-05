@@ -5,13 +5,13 @@
 using namespace std;
 
 int main() {
-	srand(time(0));
+	srand(time(nullptr));
 		Board b(8, 8,5);
 	b.Print();
-	int r1, c1, r2, c2;
+	/*int r1, c1, r2, c2;
 	cin >> r1 >> c1 >> r2 >> c2;
 	b.Swap(r1,c1,r2,c2);
-	b.Print();
+	b.Print();*/
 
 	auto eliminates = b.FindEliminates();
 	for(int i = 0; i < eliminates.size(); ++i) {
@@ -26,6 +26,8 @@ int main() {
 	cout << endl;
 	b.FillEmpty();
 	b.Print();
+	cout << endl;
+	b.ProcessEliminates();
 
 	return 0;
 }

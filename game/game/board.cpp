@@ -154,3 +154,23 @@ void Board::FillEmpty() {
         }
     }
 }
+
+int Board::ProcessEliminates()
+{
+    int totalEliminated = 0;
+    while (true)
+    {
+        auto eliminates = FindEliminates();
+        if (eliminates.empty())
+        {
+            break; 
+        }
+        totalEliminated += eliminates.size(); 
+        RemoveEliminate(eliminates);
+        Drop();
+        FillEmpty();
+		Print();
+        cout << endl;
+    }
+	return totalEliminated;
+}
