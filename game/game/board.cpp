@@ -13,7 +13,7 @@ Board::Board(int r, int c,int maxtype) {
 	}
 }
 
-void Board::Print() const {
+void Board::Print() const {//这打印不舒服，还有就是坐标越界的问题，应该在Game里判断输入的坐标是否合法
 	for(int i=0; i < rows; ++i) {
 		for(int j = 0; j < cols; ++j) {
 			cout << board[i][j] << " ";
@@ -24,21 +24,22 @@ void Board::Print() const {
 }
 
 
-void Board::Swap(int r1, int c1, int r2, int c2) {
+bool Board::Swap(int r1, int c1, int r2, int c2) {//在Game的Run()里调用
 	
 	if(this->IsAdjacent(r1, c1, r2, c2)==1) {
 		auto temp = board[r1][c1];
 		board[r1][c1] = board[r2][c2];
 		board[r2][c2] = temp;
-		
+        return true;
 	}
 	else {
-		cout << "不相邻无法交换" << endl;
+		cout << "不相邻无法交换,请重新输入" << endl;
+		return false;
 	}
 	
 }
 
-bool Board::IsAdjacent(int r1, int c1, int r2, int c2) {
+bool Board::IsAdjacent(int r1, int c1, int r2, int c2) {//给我Swap用
 	
 	int dr = abs(r1 - r2);
 	int dc = abs(c1 - c2);
@@ -46,7 +47,7 @@ bool Board::IsAdjacent(int r1, int c1, int r2, int c2) {
 	return dr + dc == 1;
 }
 
-vector<Eliminate> Board::FindEliminates() {
+vector<Eliminate> Board::FindEliminates() const{
     
     vector<vector<bool>> isEliminate(rows, vector<bool>(cols, false));
 
@@ -173,4 +174,35 @@ int Board::ProcessEliminates()
         cout << endl;
     }
 	return totalEliminated;
+}
+
+
+bool Board::HasValidMove() 
+{
+    for (int i = 0; i < rows; i++)
+    {
+        for (int j = 0; j < cols; j++)
+        {
+            if (j + 1 < cols) 
+            { 
+                swap(board[i][j], board[i][j + 1]);
+                if (!FindEliminates().empty()) 
+                { 
+                    swap(board[i][j], board[i][j + 1]); 
+                    return true;
+                }
+                swap(board[i][j], board[i][j + 1]); 
+            }
+            if (i + 1 < rows) 
+            { 
+                swap(board[i][j], board[i + 1][j]);
+                if (!FindEliminates().empty()) {
+                    swap(board[i][j], board[i + 1][j]);
+                    return true;
+                }
+                swap(board[i][j], board[i + 1][j]);
+            }
+        }
+    }
+    return false; 
 }
