@@ -1,7 +1,7 @@
 #include"game.h"
 
 Game::Game(int r, int c, int maxtype, int movesLeft,int targetScore)
-	: board(r, c, maxtype), score(0), movesLeft(movesLeft), targetScore(targetScore)
+	: board(r, c, maxtype), score(0), movesLeft(movesLeft), targetScore(targetScore)//初始化列表,score一般初始化为0
 {
 	
 }
@@ -9,7 +9,7 @@ Game::Game(int r, int c, int maxtype, int movesLeft,int targetScore)
 void Game::Run()
 {
 
-	while(!IsWin() && !IsGameOver())
+	while (!IsWin() && !IsGameOver())//赢了或者游戏结束就退出循环
 	{
 		board.Print();
 		cout << "当前分数: " << score
@@ -49,7 +49,7 @@ void Game::Run()
 			<< " / 目标: " << targetScore << endl;
 	}
 
-}// 主循环：打印 → 读输入 → 交换 → 处理 → 判断胜负
+}// 主循环：打印 → 读输入  → 处理 → 判断胜负
 bool Game:: IsWin() const
 {
 	return score >= targetScore;

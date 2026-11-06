@@ -103,7 +103,7 @@ vector<Eliminate> Board::FindEliminates() const{
     }
 
     
-    vector<Eliminate> result;
+	vector<Eliminate> result;//消除点集合
     for (int i = 0; i < rows; i++) {
         for (int j = 0; j < cols; j++) {
             if (isEliminate[i][j]) {
@@ -183,6 +183,7 @@ bool Board::HasValidMove()
     {
         for (int j = 0; j < cols; j++)
         {
+			// 尝试与右边的元素交换
             if (j + 1 < cols) 
             { 
                 swap(board[i][j], board[i][j + 1]);
@@ -193,6 +194,7 @@ bool Board::HasValidMove()
                 }
                 swap(board[i][j], board[i][j + 1]); 
             }
+			// 尝试与下边的元素交换
             if (i + 1 < rows) 
             { 
                 swap(board[i][j], board[i + 1][j]);
