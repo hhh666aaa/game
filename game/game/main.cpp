@@ -1,12 +1,12 @@
 #include"board.h"
 #include<iostream>
 #include<cstdlib>
-#include<ctime>	
 #include"game.h"
-using namespace std;
+using std::cout;
+using std::cin;
 
 int main() {
-	srand(time(nullptr));
+	
 	//	Board b(8, 8,5);
 	//b.Print();
 	///*int r1, c1, r2, c2;
@@ -29,13 +29,13 @@ int main() {
 	//b.Print();
 	//cout << endl;
 	//b.ProcessEliminates();
-	Game game(8, 8, 5, 20, 50);// 创建一个8x8的棋盘，5种类型，20步，目标分数50
-	for(int i=0;i<4;i++){
+	Game game(8, 8, 20, 50);// 创建一个8x8的棋盘，5种类型，20步，目标分数50
+	/*for(int i=0;i<4;i++){
 		for(int j=0;j<8;j++){
 			game.board.board[i][j] = 3;
 		}
 		
-	}
+	}*/
 	game.Run(); // 运行游戏
 	return 0;
 }
